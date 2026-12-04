@@ -27,7 +27,7 @@ Projekt został zrealizowany zespołowo jako aplikacja studencka z naciskiem na 
 
 ## Jak uruchomić
 
-1. Sklonuj repozytorium:
+1. Sklonuj repozytorium: https://github.com/xLisiasty27x/Pranie/tree/main
    git clone 
 2. Otwórz projekt w wybranym środowisku ([np. Visual Studio / Android Studio / edytor kodu]).
 3. Uruchom aplikację, wpisz nazwę miasta i sprawdź prognozę dla prania.
