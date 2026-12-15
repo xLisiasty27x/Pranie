@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Pranie.CoToZnaczyPage"
+    Title="Co to znaczy?">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label
+                Text="Interpretacja wyników"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <!-- Aktualna rada dla mieszkańca -->
+            <Border
+                Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light=#2E7D32, Dark=#81C784}"
+                BackgroundColor="{AppThemeBinding Light=#E8F5E9, Dark=#1B3B1E}">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="Praktyczna rada na teraz"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    <Label
+                        Text="{Binding PraktycznaRada}"
+                        FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Porównanie aktualnych wartości z progami -->
+            <Border
+                Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light=#CCCCCC, Dark=#444444}"
+                BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Porównanie aktualnych danych z progami"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label FontAttributes="Bold" Text="{Binding Temperatura, StringFormat='Temperatura: {0}'}" />
+                        <Label FontSize="14" Text="{Binding OcenaTemperatury}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label FontAttributes="Bold" Text="{Binding Opady, StringFormat='Opady: {0}'}" />
+                        <Label FontSize="14" Text="{Binding OcenaOpadow}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label FontAttributes="Bold" Text="{Binding Wiatr, StringFormat='Wiatr: {0}'}" />
+                        <Label FontSize="14" Text="{Binding OcenaWiatru}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Progi i legenda -->
+            <Border
+                Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light=#CCCCCC, Dark=#444444}"
+                BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Jakie progi stosujemy?"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label FontAttributes="Bold" Text="Opady (mm)" />
+                    <Label FontSize="14" Text="• 0 mm – brak deszczu, bezpiecznie na zewnątrz.&#10;• Powyżej 0 mm – opady, pranie zmoknie (susz w domu)." />
+
+                    <Label FontAttributes="Bold" Text="Temperatura (°C)" />
+                    <Label FontSize="14" Text="• Od 15 °C wzwyż – szybkie i sprawne schnięcie.&#10;• 5–14,9 °C – pranie wyschnie wolniej, ale da radę.&#10;• 0,1–4,9 °C – zimno, bardzo wolne schnięcie (lepiej w domu).&#10;• 0 °C i mniej (mróz) – pranie zamarznie; susz w mieszkaniu." />
+
+                    <Label FontAttributes="Bold" Text="Prędkość wiatru (km/h)" />
+                    <Label FontSize="14" Text="• 5–25 km/h – optymalny ruch powietrza, przyspiesza schnięcie.&#10;• Poniżej 5 km/h – bezwietrznie, pranie schnie wolniej.&#10;• Powyżej 25 km/h – silny wiatr, przypnij pranie mocnymi klamerkami albo susz w środku." />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Co zrobić przy błędzie -->
+            <Border
+                Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light=#CCCCCC, Dark=#444444}"
+                BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="Co zrobić, gdy pojawi się błąd?"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    <Label FontSize="14" Text="• Brak internetu – sprawdź Wi-Fi lub dane komórkowe i kliknij „Odśwież”.&#10;• Przekroczono czas odpowiedzi / błąd serwera – usługa pogodowa Open-Meteo jest chwilowo niedostępna; odczekaj chwilę i spróbuj ponownie." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Wróć do pogody"
+                Clicked="OnWrocClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

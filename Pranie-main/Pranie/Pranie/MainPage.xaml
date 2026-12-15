@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Pranie.MainPage"
+    Title="Pranie">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="Robimy Pranie"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+
+                <Label
+                    Text="Sprawdź, czy dzisiaj można suszyć pranie na zewnątrz."
+                    FontSize="15"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- Komunikat błędu -->
+            <Border
+                IsVisible="{Binding CzyJestBlad}"
+                Padding="14"
+                StrokeShape="RoundRectangle 12"
+                Stroke="#C62828"
+                BackgroundColor="{AppThemeBinding Light=#FFEBEE, Dark=#4A1C1C}">
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="Problem z pobraniem danych"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#B71C1C, Dark=#FFCDD2}" />
+                    <Label
+                        Text="{Binding KomunikatBledu}"
+                        FontSize="14"
+                        TextColor="{AppThemeBinding Light=#B71C1C, Dark=#FFCDD2}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Wskaźnik ładowania -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                HorizontalOptions="Center" />
+
+            <!-- Aktualne warunki pogodowe -->
+            <Border
+                Padding="18"
+                StrokeShape="RoundRectangle 14"
+                Stroke="{AppThemeBinding Light=#CCCCCC, Dark=#444444}"
+                BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark=#1E1E1E}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Aktualna pogoda w Krakowie"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Temperatura:" FontSize="17" FontAttributes="Bold" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Temperatura}" FontSize="17" HorizontalOptions="End" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Opady:" FontSize="17" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Opady}" FontSize="17" HorizontalOptions="End" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Wiatr:" FontSize="17" FontAttributes="Bold" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Wiatr}" FontSize="17" HorizontalOptions="End" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Margin="0,4" />
+
+                    <Label
+                        Text="{Binding KrotkaRada}"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="{Binding OstatniaAktualizacja}"
+                        FontSize="12"
+                        Opacity="0.7"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Przyciski akcji -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Grid.Column="0"
+                    Text="Odśwież"
+                    Command="{Binding OdswiezCommand}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Co to znaczy?"
+                    Clicked="OnCoToZnaczyClicked" />
+            </Grid>
+
+            <!-- Część B: Prognoza godzinowa z Open-Meteo w CollectionView -->
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="Prognoza godzinowa (dziś)"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <CollectionView
+                    ItemsSource="{Binding PrognozaGodzinowa}"
+                    ItemsLayout="HorizontalList"
+                    HeightRequest="155"
+                    EmptyView="Brak danych prognozy godzinowej. Kliknij „Odśwież”.">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="0,0,10,0"
+                                Padding="12"
+                                WidthRequest="145"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="{AppThemeBinding Light=#CCCCCC, Dark=#444444}"
+                                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#242424}">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Godzina}" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" />
+                                    <Label Text="{Binding TemperaturaTekst}" FontSize="15" HorizontalOptions="Center" />
+                                    <Label Text="{Binding OpadyTekst}" FontSize="12" HorizontalOptions="Center" />
+                                    <Label Text="{Binding WiatrTekst}" FontSize="12" HorizontalOptions="Center" />
+                                    <Label Text="{Binding Ocena}" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,4,0,0" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
